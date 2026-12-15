@@ -26,6 +26,43 @@ When developing a custom component, include the connector's Java API in your Mav
 </dependency>
 ----
 
+[[v4.3.10]]
+== Version 4.3.10 (15 Dec 2026)
+
+https://packages.couchbase.com/clients/kafka/4.3.10/couchbase-kafka-connect-couchbase-4.3.10.zip[Download]
+
+This maintenance release fixes a source connector issue that could lose mutations during a rebalance, and a sink connector issue that hid query errors.
+It also includes dependency updates.
+
+=== Enhancements
+
+* https://jira.issues.couchbase.com/browse/JDCP-271[JDCP-271]:
+*Source*
+The connector now logs `dcp.reconfigure` events at DEBUG level instead of INFO.
+
+* Upgraded these dependencies:
+** Couchbase DCP client from `0.58.0` to `0.59.0`
+** Couchbase Java client from `3.12.2` to `3.13.2`
+** Avro from `1.12.1` to `1.12.2`
+** BSON from `5.13.0` to `5.17.0`
+** Jackson from `2.21.7` to `2.21.9`
+** Jsoup from `1.23.1` to `1.24.1`
+** Micrometer from `1.15.12` to `1.17.1`
+
+=== Bug Fixes
+
+* https://jira.issues.couchbase.com/browse/JDCP-272[JDCP-272]:
+*Source*
+Fixed an issue where the source connector could lose mutations during a Couchbase Server rebalance when persistence polling is enabled.
+Persistence polling is enabled by default, so the issue affected every source connector that did not set `couchbase.persistence.polling.interval` to `0`.
+The connector reported no error, and restarting it did not recover the lost mutations.
+
+* https://jira.issues.couchbase.com/browse/KAFKAC-441[KAFKAC-441]:
+*Sink*
+The N1QL sink handler now reports query errors, such as CAS mismatches, as failed writes instead of silently dropping them.
+Because retry is off by default, a failed write stops the connector.
+We recommend setting `couchbase.retry.timeout` to a non-zero value so the connector retries failed writes instead of stopping.
+
 [[v4.3.9]]
 == Version 4.3.9 (18 Nov 2026)
 
