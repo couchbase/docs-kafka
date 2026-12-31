@@ -22,6 +22,23 @@ For the sink connector, the user must have read/write permission.
 
 You will need to know which version of the connector you are using, so you can follow the instructions for that version.
 
+[[private-endpoints]]
+=== Private Endpoints
+
+To connect through a Capella xref:cloud:security:private-endpoints.adoc[private endpoint], set these connector config properties:
+
+[source,properties]
+----
+couchbase.seed.nodes=private-endpoint.<RANDOM>.cloud.couchbase.com
+couchbase.network=external
+----
+
+Replace the example hostname with the *Private Endpoint DNS* value from your cluster's *Private Endpoints* page in the Capella UI.
+
+The `couchbase.network` property tells the connector to use the private endpoint addresses of your cluster.
+In version 4.3.0 and later, the default value of `auto` also selects these addresses.
+Setting the property to `external` works with all versions.
+
 [[configure-4.1.7]]
 == Configuring Version 4.1.7 and Later
 
