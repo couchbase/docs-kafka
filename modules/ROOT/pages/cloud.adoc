@@ -39,6 +39,8 @@ The `couchbase.network` property tells the connector to use the private endpoint
 In version 4.3.0 and later, the default value of `auto` also selects these addresses.
 Setting the property to `external` works with all versions.
 
+For more information about internal and external addresses, see xref:cloud:guides:connection-strings.adoc#networks[Connection Strings and Network Addresses].
+
 [[configure-4.1.7]]
 == Configuring Version 4.1.7 and Later
 
